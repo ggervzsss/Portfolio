@@ -42,9 +42,18 @@ for (const action of ['Done', 'Write another']) {
     await expect(receipt.getByRole('heading', { name: 'Message sent' })).toBeFocused({ timeout: 9000 })
     await expect(receipt).toContainText('alex@example.org')
     await expect(page.locator('.air-layer')).toHaveCount(0)
-    await receipt.getByRole('button', { name: action }).click()
-    await expect(page.locator('.air-cast')).toBeAttached()
-    await expect(page.locator('#contact.is-sliding')).toBeAttached()
+    // Each phase lasts under a second. Watch from the first frame so the
+    // increasing delay between locator checks can't skip an entire phase.
+    const waitForFrame = (selector: string) =>
+      page.waitForFunction((css) => !!document.querySelector(css), selector, {
+        polling: 'raf',
+        timeout: 5000,
+      })
+    await Promise.all([
+      waitForFrame('.air-cast'),
+      waitForFrame('#contact.is-sliding'),
+      receipt.getByRole('button', { name: action }).click(),
+    ])
     await expect(page.locator('#contact')).not.toHaveClass(/is-away/)
     for (const id of ['sender-name', 'sender-email', 'message']) {
       await expect(page.locator('#' + id)).toHaveValue('')
