@@ -65,7 +65,7 @@ export const projects: Feature[] = [
     problem:
       'Paying for two people changes my balance immediately. How much I actually spent depends on whether the other person will pay me back.',
     contribution:
-      'I built the original app in React Native and Expo with Drizzle and SQLite. I built the current version in Kotlin with Jetpack Compose and Room.',
+      'I started with React Native, Expo, Drizzle and SQLite, then rebuilt Gasta in Kotlin with Jetpack Compose and Room. I added offline suggestions for recurring amounts and notes. A suggestion stays out of the ledger until I accept it and save the entry.',
     decision:
       'If I pay the whole bill and a friend owes me ₱200, Gasta records a ₱400 drop in my balance, ₱200 in spending and ₱200 due back. I can also mark their share as a gift.',
     repository: 'Gasta',
@@ -135,7 +135,7 @@ export const moreProjects: Project[] = [
     summary: 'I built Navi to use my phone one-handed. A floating button puts Back, Recents and shortcuts within reach of my thumb.',
     tech: ['Kotlin', 'Jetpack Compose', 'Android AccessibilityService'],
     contribution:
-      'I wrote a gesture interpreter that distinguishes a tap, double tap, hold and drag on the same button. I can move it to either edge of the screen.',
+      'I built a floating button that responds to taps, double taps, holds and drags. It can tuck into the screen edge after six idle seconds. I extended the glass theme across the button, menu and recent apps list.',
     repository: 'Navi',
   },
   {

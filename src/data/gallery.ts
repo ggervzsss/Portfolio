@@ -222,13 +222,13 @@ const galleries: Record<
         file: 'navi-menu',
         title: 'Menu open',
         description:
-          'Opening Navi’s floating button puts shortcuts within reach of one thumb, here over the home screen.',
+          'Holding the floating button opens a fan of shortcuts over Navi’s home screen. I slide my thumb to an icon and lift to select it.',
       },
       {
         file: 'navi-home',
         title: 'Home',
         description:
-          'Navi’s home screen shows the button status and lets me change what each gesture does.',
+          'Navi’s home screen shows the Mocha theme and a practice button for trying gestures.',
       },
     ],
   },
