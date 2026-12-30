@@ -1,0 +1,29 @@
+---
+/** Nested contour lines suggest a survey map without depicting a real site. */
+const rings = Array.from({ length: 21 }, (_, i) => 0.22 + i * 0.056)
+const contour = 'M-190 -65 C-170 -124 -87 -108 -27 -77 S57 -116 133 -102 S250 -41 177 8 S166 122 86 111 S12 45 -66 79 S-230 55 -190 -65Z'
+---
+<div class="art print-map" aria-hidden="true">
+  <svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+    <defs>
+      <pattern id="survey-points" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="8" cy="8" r=".85" fill="currentColor" stroke="none" opacity=".34" />
+      </pattern>
+    </defs>
+    <rect width="640" height="320" fill="url(#survey-points)" stroke="none" />
+    <path d="M25 30h12M31 24v12M603 30h12m-6-6v12M25 290h12M31 284v12M603 290h12m-6-6v12" />
+    <g transform="translate(321 160)">
+      {rings.map((size,i) => (
+        <path d={contour} transform={'rotate(' + (9 - i * 0.97) + ') scale(' + size + ')'}
+          stroke-width={(i % 5 === 0 ? 1.35 : 0.8) / size} opacity={0.97 - i * 0.012} />
+      ))}
+      <path d="M-280 78L-141 -35L-44 42L125 -58L274 -4" stroke-dasharray="4 5" stroke-width="1.6" />
+      {['-141 -35', '-44 42', '125 -58'].map(point => (
+        <g transform={'translate('+point+')'}>
+          <circle r="12" fill="#163453" />
+          <circle r="4.5" fill="currentColor" />
+        </g>
+      ))}
+    </g>
+  </svg>
+</div>

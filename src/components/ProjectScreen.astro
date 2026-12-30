@@ -1,0 +1,26 @@
+---
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { imageMetadata } from 'astro/assets/utils'
+import { photo, type Screen } from '../data/gallery'
+
+interface Props {
+  screen: Screen
+  index: number
+}
+const { screen, index } = Astro.props
+const src = photo(screen.file)
+// Reserve the actual proportions before the visitor selects this screen.
+const { width, height } = await imageMetadata(await readFile(join(process.cwd(), 'public', src)), src)
+---
+<button
+  type="button"
+  class:list={['screen-photo', { 'phone-view': height > width }]}
+  style={`--ratio:${width / height}`}
+  data-shot-image={index}
+  data-expand
+  hidden={index > 0}
+  aria-label={'Enlarge ' + screen.title + ' screenshot'}
+>
+  <img data-src={src} alt={screen.description} width={width} height={height} decoding="async" />
+</button>

@@ -7,6 +7,7 @@ import Folder from '../components/Folder.astro'
 import ReadingHeader from '../components/ReadingHeader.astro'
 import Introduction from '../components/Introduction.astro'
 import Projects from '../components/Projects.astro'
+import StudyViewer from '../components/StudyViewer.astro'
 import Background from '../components/Background.astro'
 import Contact from '../components/Contact.astro'
 
@@ -14,7 +15,7 @@ const title = profile.name + ' | ' + profile.role
 const description =
   'Explore ' +
   profile.name +
-  '’s software engineering projects, experience, skills and education. Get in touch about a role or project.'
+  '’s software projects, from tourism reporting with TANAW to offline Android apps, university records and team collaboration.'
 ---
 
 <!doctype html>
@@ -64,7 +65,7 @@ const description =
       </main>
       <footer class="measure">
         <div>
-          © {profile.year} {profile.name}
+          © {profile.year} {profile.name} <span aria-hidden="true"> · </span> <a href={profile.github}>GitHub</a>
         </div>
         <a href="#top">
           Back to top{' '}
@@ -74,6 +75,7 @@ const description =
         </a>
       </footer>
     </div>
+    <StudyViewer />
     <div class="toast" role="status" hidden></div>
   </body>
 </html>

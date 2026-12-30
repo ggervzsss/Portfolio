@@ -22,7 +22,7 @@ import Stockmark from './art/Stockmark.astro'
       </div>
       <Postage />
       <h2 id="contact-heading">Get in touch</h2>
-      <p class="invitation">Have a role or project in mind? I’d love to hear from you.</p>
+      <p class="invitation">{profile.availability}</p>
       <div class="mail-row" data-public-address={profile.publicEmail} hidden>
         <a class="mail"></a>
         <button class="copy" hidden aria-label="Copy email address" title="Copy email">

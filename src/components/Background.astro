@@ -1,42 +1,45 @@
 ---
-import { education, experience, skills } from '../data/portfolio'
+import { education } from '../data/portfolio'
+import { additional } from '../data/gallery'
+import ProjectCover from './ProjectCover.astro'
 import Paperclip from './art/Paperclip.astro'
+import ProjectNotes from './ProjectNotes.astro'
+import Skills from './Skills.astro'
 ---
 
 <section id="career" tabindex="-1" class="row">
   <div class="job-title">
-    <h2 data-folio="04">Experience</h2>
+    <h2 data-folio="04">More projects</h2>
   </div>
   <div class="jobs">
     <span class="clip-wire folder-only" aria-hidden="true">
       <Paperclip />
     </span>
-    {experience.map((job) => (
-      <article>
-        <div class="duration">{job.period}</div>
-        <h3>{job.role}</h3>
-        <div class="company">{job.company}</div>
-        <p>{job.summary}</p>
+    {additional.map(project => (
+      <article class="more-project">
+        <div class="project-top">
+          <ProjectCover project={project} />
+          <div class="project-role">{project.role}</div>
+          <h3>{project.name}</h3>
+          <button class="browse-project" type="button" data-study={project.id} aria-haspopup="dialog" hidden
+            aria-label={'View ' + project.name + ' screenshots and project details'}>
+            <svg class="ic" aria-hidden="true"><use href="#open" /></svg>
+          </button>
+        </div>
+        <div class="more-description">
+          <p>{project.summary}</p>
+          <ProjectNotes project={project} />
+        </div>
       </article>
     ))}
   </div>
 </section>
-<section id="skills" tabindex="-1" class="row">
-  <h2 data-folio="05">Skills &amp; tools</h2>
-  <dl class="skills">
-    {skills.map((group) => (
-      <div>
-        <dt>{group.label}</dt>
-        <dd>{group.items.join(', ')}</dd>
-      </div>
-    ))}
-  </dl>
-</section>
+<Skills />
 <section id="education" tabindex="-1" class="row">
   <h2>Education</h2>
   <div>
-    <div class="duration">Class of {education.year}</div>
     <h3>{education.degree}</h3>
     <div class="company">{education.school}</div>
+    <p>{education.recognition}</p>
   </div>
 </section>

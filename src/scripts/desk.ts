@@ -45,7 +45,7 @@ export function createDesk() {
   desk.after(ceiling)
   const cards = list('.work-item'),
     sheet = $('.jobs'),
-    strips = list('.skills > div')
+    strips = list('.skills > .skill')
   const props = [...cards, sheet, ...strips]
   const meter = $('.daylight'),
     light = $('.daylight', ceiling)
@@ -212,22 +212,25 @@ export function createDesk() {
         top = b.y - y
       const u = 1 - ease((h - top) / Math.min(h * 0.59, 520))
       const tail = ease((-top - b.h * 0.45) / (h * 0.8))
-      const direction = i % 2 === 0 ? -1 : 1
+      // The capstone spans both columns. The next pair slides in from opposite edges.
+      const direction = i > 0 && i % 2 === 0 ? 1 : -1
       let dx = 0,
         dy = 0,
         tilt = 0
       if (i < cards.length) {
         dx = direction * u * Math.min(w * 0.06, 77)
         dy = u * (i === 0 ? 47 : 88) - tail * (i === 0 ? 21 : 44)
-        tilt = direction * (0.7 + u * 5 - tail * 1.4)
+        tilt = direction * ((i === 0 ? 0.38 : 0.72) + u * 4 - tail * 1.4)
       } else if (item === sheet) {
         dx = u * 38
         dy = u * 42 - tail * 20
         tilt = 0.45 + u * 3.6 - tail * 0.9
       } else {
-        dx = u * direction * Math.min(90, w * 0.14)
-        dy = u * 22 - tail * 5
-        tilt = direction * (0.33 + u * 1.34)
+        // Full-width skill sheets need only a small tilt to clear each other and the pen.
+        const margin = Math.max(0, Math.min(b.x, w - b.x - b.w))
+        dx = u * direction * Math.min(47, margin * 0.26)
+        dy = u * 16 - tail * 4
+        tilt = direction * (0.24 + u * 0.74)
       }
       item.style.transform =
         'translate3d(' + round(dx) + 'px,' + round(dy) + 'px,0) rotate(' + round(tilt) + 'deg)'

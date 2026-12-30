@@ -1,0 +1,218 @@
+/* Each group uses the same loose paper and scroll motion as the project sheets. */
+#skills {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 2.45vw, 36px);
+}
+
+.cinematic #skills {
+  margin-top: clamp(104px, 18vh, 215px);
+}
+
+.skills-head, #toggle-examples {
+  display: flex;
+  align-items: center;
+}
+
+.skills-head {
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+#toggle-examples {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -.018em;
+  gap: 8px;
+  min-height: 42px;
+}
+
+#toggle-examples:hover, #toggle-examples:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.skills {
+  container-type: inline-size;
+}
+
+.cinematic .skills {
+  display: grid;
+  gap: 16px;
+}
+
+.skill {
+  --inset: 0px;
+  --space: clamp(16px, 1.8cqi, 21px);
+  --logo: clamp(28px, 3.35cqi, 36px);
+  --label: 17%;
+  border-bottom: 1px solid var(--rule);
+  break-inside: avoid;
+}
+
+.skill:last-child {
+  border-bottom: 0;
+}
+
+.cinematic .skill {
+  --inset: clamp(15px, 2.7cqi, 31px);
+  border: 0;
+  border-inline-start: 5px solid var(--skin);
+}
+
+.skill summary {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr) 20px;
+  gap: 10px;
+  align-items: center;
+  padding: var(--space) var(--inset);
+  list-style: none;
+  cursor: pointer;
+}
+
+.skill summary::-webkit-details-marker {
+  display: none;
+}
+
+.skill summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skill-label {
+  color: var(--accent);
+  font-size: clamp(16px, 1.85cqi, 20px);
+  font-weight: 595;
+  letter-spacing: -.032em;
+}
+
+.skill summary .ic {
+  justify-self: end;
+  width: 19px;
+  height: 19px;
+  color: var(--accent);
+}
+
+.skill[open] summary .ic {
+  transform: rotate(90deg);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  border-left: 1px solid #7f93a856;
+  padding-inline-start: 1.35cqi;
+}
+
+.skill-item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  color: #293847;
+  font-size: clamp(12px, 1.36cqi, 14px);
+  font-weight: 480;
+  letter-spacing: -.016em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.skill-mark {
+  display: block;
+  overflow: visible;
+  width: var(--logo);
+  height: var(--logo);
+}
+
+#skills .skill p {
+  font-size: clamp(14px, 1.62cqi, 16px);
+  line-height: 1.6;
+  border-top: 1px dashed #8494a777;
+  padding: 15px 0 var(--space);
+  margin-inline: var(--inset);
+}
+
+@media (hover: hover) {
+  .skill summary:hover .skill-label {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .skill-item:hover .skill-mark {
+    transform: translateY(-2px) scale(1.09);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill summary .ic, .skill-mark {
+    transition: transform .18s ease;
+  }
+}
+
+@container (max-width: 820px) {
+  .skill summary {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    row-gap: 16px;
+  }
+
+  .skill summary .ic {
+    grid-area: 1 / 2;
+  }
+
+  .skill-list {
+    grid-column: 1 / -1;
+    border: none;
+    padding: 0;
+  }
+
+  .skill-label {
+    font-size: 17px;
+  }
+}
+
+@container (max-width: 580px) {
+  .skill-list {
+    row-gap: 16px;
+  }
+
+  .skill-list:has(> :nth-child(7)) .skill-item {
+    flex-basis: 25%;
+  }
+
+  .skill-item {
+    flex-basis: 33%;
+    font-size: clamp(11.5px, 3.85cqi, 13px);
+    gap: 6px;
+  }
+}
+
+@container (max-width: 302px) {
+  .cinematic .skill { --inset: 10px }
+}
+
+@media (max-width: 760px) {
+  .cinematic #skills { margin-top: 96px }
+  #skills h2 { font-size: clamp(28px, 7.3vw, 39px) }
+  #toggle-examples { font-size: 13px; min-height: 36px; gap: 6px }
+  .cinematic .skills { gap: 14px }
+}
+
+@media (max-width: 430px) {
+  #toggle-examples .ic { display: none }
+}
+
+@media print {
+  #toggle-examples, .skill summary .ic { display: none }
+  #skills { break-inside: auto }
+  .skill summary { display: block; padding-block: 6px }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 6px 16px; border: none; padding: 0 }
+  #skills .skill-item { flex: 0 0 auto; flex-direction: row; font-size: 10pt }
+  .skill-mark { width: 16px; height: 16px }
+}

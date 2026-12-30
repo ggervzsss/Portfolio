@@ -1,9 +1,27 @@
+import { enableGallery } from './gallery'
 import { $, list, root, jump, position } from './dom'
 import { createDesk } from './desk'
 import { setupContact } from './contact'
 
 const desk = createDesk()
 const finishLetter = setupContact(desk)
+enableGallery()
+
+// Each example remains a native disclosure even when scripting is disabled.
+const examples = $('#toggle-examples')
+const groups = list<HTMLDetailsElement>('.skill')
+const allOpen = () => groups.every((group) => group.open)
+function syncExamples() {
+  $('span', examples).textContent = allOpen() ? 'Hide examples' : 'Show examples'
+}
+examples.onclick = () => {
+  const expand = !allOpen()
+  for (const group of groups) group.open = expand
+}
+for (const group of groups) group.addEventListener('toggle', syncExamples)
+syncExamples()
+examples.hidden = false
+
 const toolbar = $('.tools')
 const launch = $('#launch'),
   mode = $('#mode'),
@@ -82,7 +100,8 @@ function go(id: string, animate = true) {
   jump(target(id), animate)
 }
 function setAddress(on: boolean, id: string) {
-  const fragment = (on ? 'folder' : 'reading') + (id && id !== 'cover' ? '/' + id : '')
+  const suffix = id === 'work' ? ($('#work').classList.contains('screens-on') ? '/screens' : '/prints') : ''
+  const fragment = (on ? 'folder' : 'reading') + (id && id !== 'cover' ? '/' + id : '') + suffix
   if (location.hash !== '#' + fragment) history.pushState(null, '', '#' + fragment)
 }
 function switchView() {

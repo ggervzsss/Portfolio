@@ -1,0 +1,40 @@
+---
+import { skills } from '../data/portfolio'
+import SkillMarks from './art/SkillMarks.astro'
+import '../styles/skills.css'
+
+const mark = (name: string) => '#tech-' + name.toLowerCase().replace(/[^a-z0-9]/g, '')
+---
+
+<SkillMarks />
+<section id="skills" class="row" aria-labelledby="skills-title" tabindex="-1">
+  <div class="skills-head">
+    <h2 id="skills-title" data-folio="05">Skills &amp; tools</h2>
+    <button type="button" id="toggle-examples" aria-controls="skill-groups" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#list" /></svg>
+      <span>Show examples</span>
+    </button>
+  </div>
+  <div id="skill-groups" class="skills">
+    {skills.map((group) => (
+      <details class="skill">
+        <summary>
+          <span class="skill-label">{group.label}</span>
+          <span class="skill-list">
+            {group.items.map((item, index) => (
+              <span class="skill-item">
+                {index > 0 && <span class="sr">, </span>}
+                <svg class="skill-mark" aria-hidden="true" viewBox="0 0 128 128">
+                  <use href={mark(item)} />
+                </svg>
+                <span>{item}</span>
+              </span>
+            ))}
+          </span>
+          <svg class="ic" aria-hidden="true"><use href="#chevron" /></svg>
+        </summary>
+        <p>{group.example}</p>
+      </details>
+    ))}
+  </div>
+</section>

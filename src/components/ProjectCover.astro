@@ -1,0 +1,23 @@
+---
+import { art, photo, type Study } from '../data/gallery'
+
+interface Props {
+  project: Study
+}
+const { project } = Astro.props
+const { screens, id, layout } = project
+const responsive = layout === 'responsive'
+const prints = responsive
+  ? [screens[0], screens.find((screen) => screen.file.endsWith('-mobile'))!]
+  : screens.slice(0, id === 'gasta' ? 3 : 2)
+---
+<span class="art project-cover" data-cover={id} aria-hidden="true">
+  <svg class="cover-print" viewBox="0 0 720 460" preserveAspectRatio="xMidYMid slice">
+    <use href={art(id)} />
+  </svg>
+  <span class:list={['screen-print', { paired: responsive, phone: id === 'gasta', duo: !responsive && prints.length === 2 }]}>
+    {prints.map((screen) =>
+      <img data-src={photo(screen.file)} alt="" decoding="async" loading="lazy" />
+    )}
+  </span>
+</span>

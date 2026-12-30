@@ -1,0 +1,103 @@
+---
+import { profile } from '../data/portfolio'
+import { studies } from '../data/gallery'
+import ProjectCover from './ProjectCover.astro'
+import ProjectScreen from './ProjectScreen.astro'
+---
+<dialog id="portfolio-file" aria-labelledby="index-title">
+  <div class="file-bar">
+    <button type="button" data-dismiss autofocus>
+      <svg class="ic" aria-hidden="true"><use href="#back"/></svg>
+      <span>Selected work</span>
+    </button>
+    <div class="file-travel">
+      <button type="button" data-index aria-label="All projects" title="All projects">
+        <svg class="ic" aria-hidden="true"><use href="#gm-index"/></svg>
+      </button>
+      <button type="button" data-turn="-1" aria-label="Previous project"><svg class="ic" aria-hidden="true"><use href="#back"/></svg></button>
+      <span class="file-number" aria-live="polite"></span>
+      <button type="button" data-turn="1" aria-label="Next project"><svg class="ic" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+    <button type="button" data-close aria-label="Close projects"><svg class="ic" aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div class="file-contents">
+    <div class="file-index">
+      <h2 id="index-title" tabindex="-1">All projects</h2>
+      <ol>
+        {studies.map((project, index) =>
+          <li>
+            <button type="button" data-study={project.id}>
+              <ProjectCover project={project} />
+              <span class="index-id">{String(index + 1).padStart(2,'0')}</span>
+              <span class="index-name">{project.shortName || project.name}{project.shortName && <span class="sr"> University Portal</span>}</span>
+              <span class="index-field">{project.field}</span>
+              <svg class="ic" aria-hidden="true"><use href="#next"/></svg>
+            </button>
+          </li>
+        )}
+      </ol>
+    </div>
+    {studies.map((project, index) => (
+      <article class:list={['case-file', project.id, { handset: project.layout === 'handset' }]} data-project={project.id} hidden>
+        <div class="case-heading">
+          <div>
+            <div class="file-label">
+              <svg viewBox="0 0 24 19" aria-hidden="true"><use href="#gm-printmark" /></svg>
+              {project.label}
+            </div>
+            <h3 tabindex="-1" id={'file-'+project.id}>{project.name}</h3>
+          </div>
+          <div class="case-byline">{project.role}</div>
+        </div>
+        <div class="case-shots">
+          <div class="screen-choices" role="group" aria-label="Choose a screenshot">
+            {project.screens.map((screen, i) =>
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-shot={i}>{screen.title}</button>
+            )}
+            <button type="button" class="open-screen" data-expand aria-label="Enlarge screenshot">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+              <span>Enlarge</span>
+            </button>
+          </div>
+          <div class="screen-stage">
+            {project.screens.map((screen, i) =>
+              <ProjectScreen screen={screen} index={i} />
+            )}
+          </div>
+          <p class="shot-note" aria-live="polite">{project.screens[0].description}</p>
+        </div>
+        <div class="case-notes">
+          <div><h4>My contribution</h4><p>{project.contribution}</p></div>
+          {project.decision && <div><h4>{project.detail}</h4><p>{project.decision}</p></div>}
+          {project.credit && <div><h4>Product and design</h4><p>{project.credit}</p></div>}
+        </div>
+        <div class="case-tail">
+          <h4>Built with</h4>
+          <ul class="stackline">{project.tech.map(label => <li>{label}</li>)}</ul>
+          <div class="case-actions">
+            {project.repository && <a href={profile.github + '/' + project.repository} class="source-link">
+              View on GitHub <svg class="ic" aria-hidden="true"><use href="#open" /></svg>
+            </a>}
+            <a class="project-question" href="#contact" hidden>
+              <svg class="ic" aria-hidden="true"><use href="#mail-icon" /></svg> Ask about {project.shortName ?? project.name}
+            </a>
+          </div>
+        </div>
+        <button class="case-next" type="button" data-turn="1">
+          <span>Next project</span> {studies[(index + 1) % studies.length].shortName ?? studies[(index + 1) % studies.length].name}
+          <svg class="ic" aria-hidden="true"><use href="#next"/></svg>
+        </button>
+      </article>
+    ))}
+  </div>
+</dialog>
+<dialog id="photo-viewer" aria-label="Project screenshot">
+  <div class="photo-bar">
+    <button type="button" data-step="-1" aria-label="Previous screenshot"><svg class="ic" aria-hidden="true"><use href="#back" /></svg></button>
+    <span aria-live="polite"></span>
+    <button type="button" data-step="1" aria-label="Next screenshot"><svg class="ic" aria-hidden="true"><use href="#next" /></svg></button>
+    <button type="button" data-scale>Actual size</button>
+    <button type="button" autofocus data-close aria-label="Close screenshot"><svg class="ic" aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div class="photo-pan"><img alt="" /></div>
+</dialog>

@@ -1,0 +1,34 @@
+---
+import { profile, type Project } from '../data/portfolio'
+
+interface Props {
+  project: Project
+  problem?: string
+  decision?: string
+}
+const { project, problem, decision } = Astro.props
+---
+<details id={project.id} class="project-notes">
+  <summary>
+    Project notes<span class="sr"> for {project.name}</span>
+    <svg class="ic" aria-hidden="true"><use href="#chevron" /></svg>
+  </summary>
+  <div class="story">
+    {problem && <p><b>The problem.</b> {problem}</p>}
+    <p><b>My contribution.</b> {project.contribution}</p>
+    {project.credit && <p><b>Product and design.</b> {project.credit}</p>}
+    {decision && <p><b>How it works.</b> {decision}</p>}
+    {!problem && <p><b>Built with</b> {project.tech.join(', ')}</p>}
+    <div class="story-actions">
+      {project.repository && (
+        <a href={profile.github + '/' + project.repository} class="source-link">
+          View on GitHub<span class="sr"> for {project.name}</span>
+        </a>
+      )}
+      <a href="#contact" class="project-question" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#mail-icon" /></svg>
+        Ask about {project.name}
+      </a>
+    </div>
+  </div>
+</details>
