@@ -1,6 +1,8 @@
-# Choosing a stack for Gervy’s portfolio
+# Portfolio implementation notes
 
-**Recommendation for the public site** — Use Astro to generate the pages, TypeScript for interactions, and CSS for the folder, paper, and pen. The current prototype runs as plain HTML, CSS, and JavaScript. It can stay that way while you finalize the content.
+**Styling decision** — Use pure CSS for both views. Keep the color palette, paper textures, typography, responsive layout, 3D transforms and reduced-motion rules in `public/portfolio.css`. The browser runs `public/portfolio.js` to update scroll positions and animate the folder, pen and envelope.
+
+**Proposed next step** — When the portfolio grows to include individual project pages, Astro can generate static HTML from a shared profile and project data. The interaction code can move to TypeScript incrementally. Both changes can reuse the current CSS.
 
 ## When is a framework worth it?
 
@@ -12,9 +14,9 @@
 
 TypeScript is the language. Astro is the build framework. Browsers run the generated JavaScript. Types can catch a missing element, a wrong field or an invalid animation state during development. Frame rate depends on the work the browser does.
 
-## What changed in the local copy
+## From one HTML file to separate assets
 
-| Measurement | Single-file prototype | Local project |
+| Measurement | Single-file prototype | Current project |
 | --- | ---: | ---: |
 | Uncompressed HTML | 2,155,782 bytes | 41,222 bytes |
 | Uncompressed resources on first load | 2,155,782 bytes | 1,438,954 bytes |

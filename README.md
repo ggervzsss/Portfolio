@@ -1,14 +1,16 @@
-# Gervy Masbate · Software engineer portfolio
+# Gervy Masbate · Portfolio
 
-An interactive folder opens on a silver desk as the visitor scrolls. Reading view presents the same information in a conventional layout. Both views share the contact form, which folds a written sheet into an envelope and turns it over to show a signed confirmation.
+Scroll to open a folder on a silver desk, browse the papers inside, and write a message that folds into an envelope. Switch to **Reading view** at any point for a conventional portfolio layout.
 
-**Private working copy.** The portrait is personal. The project descriptions, professional history, education, skills and résumé still need Gervy's review. The form simulates success entirely in the browser. No email gets sent.
+**Prototype status** — The projects, work history, education, skills and résumé use example content. The contact form shows the full send interaction locally. It does not send email or store messages on a server.
 
 ## Run locally
 
-The site uses HTML, CSS and browser JavaScript. No package installation or build is required. From the project root, start a local static server with Python 3.
+The site uses HTML, pure CSS and browser JavaScript. No package installation or build step is required. With Git and Python 3 installed, run the following commands.
 
 ```sh
+git clone https://github.com/ggervzsss/Portfolio.git
+cd Portfolio
 python3 -m http.server 3000 --bind 127.0.0.1 --directory public
 ```
 
@@ -27,7 +29,7 @@ On Windows, use `py -3` in place of `python3`. A local editor's static server al
 | `public/portfolio.js` | Scroll positions, folder and pen motion, view switching, form validation and the envelope sequence. |
 | `public/assets/images/` | Portrait and shared paper texture. |
 | `public/assets/fonts/` | Locally served fonts and their licenses. |
-| `public/assets/gervy-masbate-resume.pdf` | Single download used by every résumé link. Replace this document before publishing. |
+| `public/assets/gervy-masbate-resume.pdf` | Shared example PDF. Replace this file before launching the website. |
 
 ## Check changes
 
@@ -38,4 +40,4 @@ On Windows, use `py -3` in place of `python3`. A local editor's static server al
 
 ## Production plan
 
-See [the stack comparison and launch checklist](STACK.md) for the Astro and TypeScript recommendation, local test results, search considerations, and the future email endpoint.
+See [the implementation notes and launch checklist](STACK.md) for the pure CSS approach, local test results, search considerations, and the proposed Astro and TypeScript migration.
