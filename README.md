@@ -1,43 +1,54 @@
 # Gervy Masbate · Portfolio
 
-Scroll to open a folder on a silver desk, browse the papers inside, and write a message that folds into an envelope. Switch to **Reading view** at any point for a conventional portfolio layout.
+[ggervzsss.vercel.app](https://ggervzsss.vercel.app/)
 
-**Prototype status** — The projects, work history, education, skills and résumé use example content. The contact form shows the full send interaction locally. It does not send email or store messages on a server.
+Scroll to open the folder, browse the documents on the desk, and write a message that folds into an envelope. Switch to **Reading view** at any point to keep reading in a conventional layout.
+
+Astro generates static HTML. Strict TypeScript drives the interactions and pure CSS draws the desk, folder, stationery and pen. The site uses no client-side UI framework.
+
+**Content status** — The projects, work history, education, skills and résumé are examples. The contact form simulates sending a message in the browser. It does not transmit or store messages on a server.
 
 ## Run locally
 
-The site uses HTML, pure CSS and browser JavaScript. No package installation or build step is required. With Git and Python 3 installed, run the following commands.
+Use Node.js 24 and npm. If you have nvm, run `nvm use` in the project directory to select the version in `.nvmrc`.
 
 ```sh
 git clone https://github.com/ggervzsss/Portfolio.git
 cd Portfolio
-python3 -m http.server 3000 --bind 127.0.0.1 --directory public
+npm ci
+npm run dev
 ```
 
-On Windows, use `py -3` in place of `python3`. A local editor's static server also works with `public/` as its root.
-
-- [Open the folder](http://127.0.0.1:3000/)
-- [Read the portfolio](http://127.0.0.1:3000/#reading)
-- [Try the contact form](http://127.0.0.1:3000/#folder/contact)
+Open [the folder](http://localhost:4321/), [Reading view](http://localhost:4321/#reading) or [the contact form](http://localhost:4321/#folder/contact). If port 4321 is busy, use the address printed by Astro.
 
 ## Edit the portfolio
 
-| File | Purpose |
+| File | What to edit |
 | --- | --- |
-| `public/index.html` | Metadata, folder and reading introductions, work, education, skills, contact and inline illustrations. Update the introduction and education in both views. |
-| `public/portfolio.css` | Layouts, textures, perspective, responsive styles and reduced motion. |
-| `public/portfolio.js` | Scroll positions, folder and pen motion, view switching, form validation and the envelope sequence. |
-| `public/assets/images/` | Portrait and shared paper texture. |
-| `public/assets/fonts/` | Locally served fonts and their licenses. |
-| `public/assets/gervy-masbate-resume.pdf` | Shared example PDF. Replace this file before launching the website. |
+| [src/data/portfolio.ts](src/data/portfolio.ts) | Name, profile, education, projects, experience, skills, portrait and résumé paths. Both views share this data. |
+| [src/pages/index.astro](src/pages/index.astro) | Page structure, metadata and script entry point. |
+| [src/components](src/components) | Desk, folder, reading layout, projects, background, correspondence and SVG illustrations. |
+| [src/styles/portfolio.css](src/styles/portfolio.css) | Colors, paper textures, 3D styling, responsive layouts and reduced motion. |
+| [src/scripts](src/scripts) | Navigation, scroll positions, pen motion, form state and envelope choreography. |
+| [public/assets](public/assets) | Portrait, paper texture, résumé PDF, local fonts and font licenses. |
 
-## Check changes
+Setting `profile.publicEmail` shows the optional email and copy controls. The form still needs a server-side email provider before it can deliver messages.
 
-1. Scroll from the closed folder through the introduction, projects, skills and contact area. Switch views midway and check that you stay near the same section.
-2. Disable JavaScript and reload. The reading layout should show the name, work, employment, education and skills. Turn JavaScript back on to use the animated form.
-3. Try a missing field, preview a valid message, edit it and send. The sealed envelope should flip and wait. **Done** should bring in an empty sheet. **Write another** should also focus the name field.
-4. Repeat on a narrow screen and with reduced motion enabled. Try keyboard navigation and the résumé download.
+## Check your changes
 
-## Production plan
+```sh
+npm run check
+npm run build
+npm run preview
+```
 
-See [the implementation notes and launch checklist](STACK.md) for the pure CSS approach, local test results, search considerations, and the proposed Astro and TypeScript migration.
+The static production site is written to `dist/`. To run the browser tests, install Playwright's Chromium once and run the suite.
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+The tests start their own production preview on port 4389. They exercise desktop and mobile layouts, switching views, form validation, the envelope sequence, keyboard access, reduced motion and the no-JavaScript fallback. To use an existing Chromium installation, set `CHROMIUM_PATH` to the browser executable.
+
+See [implementation and deployment notes](STACK.md) for details on the rendering and animation code.

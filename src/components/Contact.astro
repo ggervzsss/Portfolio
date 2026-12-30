@@ -1,0 +1,181 @@
+---
+import { profile } from '../data/portfolio'
+import Postage from './art/Postage.astro'
+import Stockmark from './art/Stockmark.astro'
+---
+
+<section
+  id="contact"
+  data-recipient={profile.firstName}
+  data-initials={profile.initials}
+  tabindex="-1"
+  class="row contact-area"
+  aria-labelledby="contact-heading"
+>
+  <div class="letter">
+    <div class="address">
+      <div class="letterhead folder-only" aria-hidden="true">
+        <span class="file-tag">
+          <Stockmark /> Correspondence
+        </span>
+        <span class="number">06</span>
+      </div>
+      <Postage />
+      <h2 id="contact-heading">Get in touch</h2>
+      <p class="invitation">Have a role or project in mind? I’d love to hear from you.</p>
+      <div class="mail-row" data-public-address={profile.publicEmail} hidden>
+        <a class="mail"></a>
+        <button class="copy" hidden aria-label="Copy email address" title="Copy email">
+          <svg class="ic" aria-hidden="true">
+            <use href="#copy" />
+          </svg>
+        </button>
+      </div>
+      <a href={profile.resume} class="download" download>
+        Download résumé{' '}
+        <svg class="ic" aria-hidden="true">
+          <use href="#download" />
+        </svg>
+      </a>
+    </div>
+    <div class="composer" hidden>
+      <form id="write" aria-label={'Write to ' + profile.firstName} method="dialog" novalidate>
+        <fieldset>
+          <div class="field">
+            <label for="sender-name">Your name</label>
+            <input
+              id="sender-name"
+              autocomplete="name"
+              maxlength="80"
+              required
+              placeholder="Full name"
+            />
+          </div>
+          <div class="field">
+            <label for="sender-email">Your email</label>
+            <input
+              type="email"
+              id="sender-email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="254"
+              required
+              placeholder="you@company.com"
+            />
+          </div>
+          <div class="field">
+            <div class="message-label">
+              <label for="message">Message</label>
+              <span class="letter-count" aria-hidden="true"></span>
+            </div>
+            <textarea
+              id="message"
+              rows="3"
+              maxlength="3000"
+              required
+              placeholder="Tell me about the opportunity…"
+            ></textarea>
+          </div>
+          <div class="send-area">
+            <button class="send" type="submit">
+              <span>Send message</span>
+              <svg class="ic" aria-hidden="true">
+                <use href="#plane" />
+              </svg>
+              <span class="sending-label">Sending…</span>
+            </button>
+            <button type="button" class="preview-note">
+              <svg class="ic" aria-hidden="true">
+                <use href="#eye" />
+              </svg>{' '}
+              Preview
+            </button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="letter-result" hidden>
+        <div class="review-note">
+          <div class="result-top">
+            <h3 tabindex="-1">Your message</h3>
+            <span class="postmark" aria-hidden="true">
+              Preview
+            </span>
+          </div>
+          <div class="draft">
+            <div>
+              <span>To</span> {profile.name}
+            </div>
+            <div>
+              <span>From</span> <b class="draft-from"></b>
+            </div>
+            <div class="draft-body" role="region" aria-label="Message body" tabindex="0"></div>
+          </div>
+          <div class="send-area">
+            <button type="button" class="send">
+              <span>Send message</span>
+              <svg class="ic" aria-hidden="true">
+                <use href="#plane" />
+              </svg>
+              <span class="sending-label">Sending…</span>
+            </button>
+            <button type="button" class="edit-note">
+              <svg class="ic" aria-hidden="true">
+                <use href="#back" />
+              </svg>{' '}
+              Edit draft
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="signoff">
+      <span class="pen-name">{profile.name}</span>
+    </div>
+  </div>
+  <div class="send-status" role="status" aria-atomic="true"></div>
+  <div class="letter-receipt" hidden>
+    <div class="receipt-copy">
+      <header aria-hidden="true">
+        <Stockmark /> Correspondence
+      </header>
+      <svg class="sent-mark" viewBox="0 0 120 76" aria-hidden="true" fill="none" stroke="currentColor">
+        <g transform="rotate(-9 38 38)" stroke-linecap="round">
+          <circle cx="38" cy="38" r="34" stroke-width="2" />
+          <circle cx="38" cy="38" r="30" stroke-width="1" />
+          <circle cx="38" cy="38" r="25" stroke-width="1.7" stroke-dasharray=".45 4.46" />
+          <path d="M25 38.5l8.1 8.1L51 29.5" stroke-width="5.1" stroke-linejoin="round" />
+        </g>
+        <path
+          d="M67 29q11-7 24 0t26 0M68 36q11-7 23 0t26 0M68 43q11-7 23 0t26 0M66 50q11-7 25 0t26 0"
+          stroke-width="1.4"
+          opacity=".82"
+        />
+      </svg>
+      <h3 tabindex="-1" aria-describedby="sent-details">
+        Message sent
+      </h3>
+      <p id="sent-details">
+        Thanks for reaching out<span class="recipient-name"></span>!<br />
+        I’ll reply to <bdi class="reply-address"></bdi>.
+      </p>
+      <div class="receipt-signoff" aria-hidden="true">
+        {profile.name}
+      </div>
+      <div class="receipt-actions">
+        <button type="button" class="new-note">
+          <svg class="ic" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M17 4l3 3M9 12l9-9a2.12 2.12 0 1 1 3 3l-9 9-4 1 1-4Z" />
+          </svg>{' '}
+          Write another
+        </button>
+        <button type="button" class="done-note">
+          <svg class="ic" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m4 12 5 5L20 6" stroke-width="2" />
+          </svg>{' '}
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

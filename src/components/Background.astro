@@ -1,0 +1,42 @@
+---
+import { education, experience, skills } from '../data/portfolio'
+import Paperclip from './art/Paperclip.astro'
+---
+
+<section id="career" tabindex="-1" class="row">
+  <div class="job-title">
+    <h2 data-folio="04">Experience</h2>
+  </div>
+  <div class="jobs">
+    <span class="clip-wire folder-only" aria-hidden="true">
+      <Paperclip />
+    </span>
+    {experience.map((job) => (
+      <article>
+        <div class="duration">{job.period}</div>
+        <h3>{job.role}</h3>
+        <div class="company">{job.company}</div>
+        <p>{job.summary}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<section id="skills" tabindex="-1" class="row">
+  <h2 data-folio="05">Skills &amp; tools</h2>
+  <dl class="skills">
+    {skills.map((group) => (
+      <div>
+        <dt>{group.label}</dt>
+        <dd>{group.items.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<section id="education" tabindex="-1" class="row">
+  <h2>Education</h2>
+  <div>
+    <div class="duration">Class of {education.year}</div>
+    <h3>{education.degree}</h3>
+    <div class="company">{education.school}</div>
+  </div>
+</section>

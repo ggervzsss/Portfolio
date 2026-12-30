@@ -1,0 +1,36 @@
+---
+import { profile } from '../data/portfolio'
+---
+
+<header class="site-head">
+  <div class="measure bar">
+    <a class="identity" href="#top" aria-label={profile.name + ', top of portfolio'}>
+      <span class="ribbon" aria-hidden="true">
+        {profile.initials}
+      </span>
+      <span class="who">{profile.name}</span>
+    </a>
+    <nav aria-label="Portfolio sections" class="links" id="links">
+      <a href="#work">Projects</a>
+      <a href="#career">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education" class="edu-link">
+        Education
+      </a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="launch" hidden>
+        <svg class="ic" aria-hidden="true">
+          <use href="#folder" />
+        </svg>
+        <span>Folder view</span>
+      </button>
+      <button class="hamburger" hidden aria-controls="links" aria-expanded="false" aria-label="Menu">
+        <svg class="ic" aria-hidden="true">
+          <use href="#menu" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

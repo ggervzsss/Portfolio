@@ -12,3 +12,7 @@ dist/
 .vercel/
 .netlify/
 *.log
+
+# Playwright
+playwright-report/
+test-results/

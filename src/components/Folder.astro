@@ -1,0 +1,183 @@
+---
+import { profile, education } from '../data/portfolio'
+import Stockmark from './art/Stockmark.astro'
+import Paperclip from './art/Paperclip.astro'
+import Barcode from './art/Barcode.astro'
+import Engraving from './art/Engraving.astro'
+---
+
+<section id="cinema" hidden aria-label="Candidate folder">
+  <div class="pin">
+    <div class="stage">
+      <div class="rig">
+        <div aria-hidden="true" class="cast contact"></div>
+        <div aria-hidden="true" class="cast coverShade"></div>
+        <div class="packet lid">
+          <div class="panel lining leftSide">
+            <div class="back-sheet index-print" aria-hidden="true"></div>
+            <div class="back-sheet loose-leaf" aria-hidden="true"></div>
+            <section class="id-sheet">
+              <header>
+                <span class="file-tag">
+                  <Stockmark /> Profile
+                </span>
+                <Barcode />
+              </header>
+              <figure class="headshot">
+                <img
+                  class="portrait"
+                  width="1024"
+                  height="1024"
+                  src={profile.portrait}
+                  alt={'Portrait of ' + profile.name}
+                />
+                <span class="photo-clip">
+                  <Paperclip />
+                </span>
+              </figure>
+              <h1>{profile.name}</h1>
+              <div class="id-role">{profile.role}</div>
+              <div class="id-city">Portfolio  /  {profile.year}</div>
+            </section>
+            <div class="sleeve" aria-hidden="true">
+              <div class="sleeve-face">
+                <div class="label-on-pocket">
+                  <i></i>
+                  <span>{profile.initials}</span> / {profile.year}
+                </div>
+              </div>
+            </div>
+            <div class="crease"></div>
+            <div class="veil"></div>
+          </div>
+          <button class="panel top" id="lid" aria-label={'Open ' + profile.name + '’s candidate folder'}>
+            <span class="front-label" aria-hidden="true">
+              <span class="file-meta">
+                <span class="file-tag">
+                  <Stockmark /> Candidate file
+                </span>
+                <span class="year">{profile.year}</span>
+              </span>
+              <span class="file-name">{profile.name}</span>
+              <span class="profession">{profile.role}</span>
+              <Engraving />
+              <span class="file-foot">
+                <span class="file-code">
+                  <Barcode />{' '}
+                  <span>
+                    {profile.initials}–{profile.year.slice(-3)}
+                  </span>
+                </span>
+                <span>Portfolio</span>
+              </span>
+            </span>
+            <span class="joint"></span>
+            <span class="sheen"></span>
+            <span class="cover-clip">
+              <Paperclip />
+            </span>
+          </button>
+        </div>
+        <div class="packet base">
+          <div class="panel lining rightSide">
+            <div class="file-tab" aria-hidden="true">
+              <span>{profile.tab}</span>
+            </div>
+            <div class="inside-fold"></div>
+            <nav aria-label="Folder tabs" class="tabs">
+              <a class="tab about-tab" href="#about">
+                <span>Profile</span>
+              </a>
+              <a class="tab work-tab" href="#work">
+                <span>Work</span>
+              </a>
+              <a class="tab contact-tab" href="#contact">
+                <span>Contact</span>
+              </a>
+            </nav>
+            <div class="back-sheet ruled" aria-hidden="true"></div>
+            <div class="back-sheet typed" aria-hidden="true"></div>
+            <article class="profile-sheet">
+              <div class="file-meta">
+                <span class="file-tag">
+                  <Stockmark /> Overview
+                </span>
+                <span class="number">02</span>
+              </div>
+              <div class="summary-text">
+                <h2>About me</h2>
+                <p>{profile.headline}</p>
+                <p>{profile.about}</p>
+              </div>
+              <div class="school">
+                <h3>Education</h3>
+                <strong>{education.degree}</strong>
+                <p>
+                  {education.school} · {education.year}
+                </p>
+              </div>
+            </article>
+            <div class="crease"></div>
+            <div class="veil"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav id="controller" aria-label="Folder controls">
+      <div class="finishes" role="group" aria-label="Choose the ink color">
+        <span>Ink</span>
+        <button
+          data-tone="navy"
+          class="swatch"
+          aria-label="Blue ink"
+          title="Blue ink"
+          aria-pressed="true"
+        ></button>
+        <button
+          data-tone="spruce"
+          class="swatch"
+          aria-label="Green ink"
+          title="Green ink"
+          aria-pressed="false"
+        ></button>
+        <button
+          data-tone="claret"
+          class="swatch"
+          aria-label="Burgundy ink"
+          title="Burgundy ink"
+          aria-pressed="false"
+        ></button>
+      </div>
+      <button class="control prev" hidden>
+        <svg>
+          <use href="#back" />
+        </svg>
+        <span>Close</span>
+      </button>
+      <button class="cue" aria-label="Open folder">
+        <span>Scroll to open</span>
+        <svg class="ic" aria-hidden="true">
+          <use href="#down" />
+        </svg>
+      </button>
+      <button class="control skip-work">
+        Skip to work{' '}
+        <svg class="ic" aria-hidden="true">
+          <use href="#down" />
+        </svg>
+      </button>
+      <a
+        hidden
+        href={profile.resume}
+        class="download inside-resume"
+        download
+        aria-label="Download résumé as PDF"
+      >
+        Résumé{' '}
+        <svg class="ic" aria-hidden="true">
+          <use href="#download" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import { profile, projects } from '../data/portfolio'
+import Orbit from './art/Orbit.astro'
+import Layers from './art/Layers.astro'
+
+const graphics = { orbit: Orbit, layers: Layers }
+---
+
+<section id="work" tabindex="-1" class="work-section">
+  <div class="work-head">
+    <h2 data-folio="03">Selected work</h2>
+    <a
+      href={profile.resume}
+      class="download secondary-download"
+      download
+      aria-label="Download résumé as PDF"
+    >
+      Résumé{' '}
+      <svg class="ic" aria-hidden="true">
+        <use href="#download" />
+      </svg>
+    </a>
+  </div>
+  <div class="project-grid">
+    {projects.map((project) => {
+      const Artwork = graphics[project.artwork]
+      return (
+        <article class="work-item">
+          <Artwork />
+          <h3>{project.name}</h3>
+          <p>{project.summary}</p>
+          <div class="stackline">
+            {project.tech.map((label, index) => (
+              <>
+                {index > 0 && (
+                  <>
+                    {' '}
+                    <i></i>{' '}
+                  </>
+                )}
+                {label}
+              </>
+            ))}
+          </div>
+          <details id={project.id}>
+            <summary>
+              Project notes<span class="sr"> for {project.name}</span>{' '}
+              <svg class="ic" aria-hidden="true">
+                <use href="#chevron" />
+              </svg>
+            </summary>
+            <div class="story">
+              <p>
+                <b>The problem.</b> {project.problem}
+              </p>
+              <p>
+                <b>My contribution.</b> {project.contribution}
+              </p>
+              <p>
+                <b>Trade-off.</b> {project.tradeoff}
+              </p>
+              <a href="#contact" class="project-question" hidden>
+                <svg class="ic" aria-hidden="true">
+                  <use href="#mail-icon" />
+                </svg>
+                Ask about {project.name}
+              </a>
+            </div>
+          </details>
+        </article>
+      )
+    })}
+  </div>
+</section>

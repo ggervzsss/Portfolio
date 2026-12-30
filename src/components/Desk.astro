@@ -1,0 +1,69 @@
+---
+import { profile } from '../data/portfolio'
+---
+
+<div class="desk" aria-hidden="true">
+  <div class="daylight"></div>
+</div>
+
+<header class="tools" aria-label="Portfolio controls">
+  <button class="home" aria-label={profile.name + ', return to the folder'}>
+    <span class="mark">{profile.initials}</span>
+    <span class="caption">
+      Portfolio<span class="faint"> / </span>
+      {profile.year}
+    </span>
+  </button>
+  <div class="desk-actions">
+    <a class="write-link" href="#contact">
+      <svg class="ic" aria-hidden="true">
+        <use href="#mail-icon" />
+      </svg>
+      Contact
+    </a>
+    <button id="mode" class="mode" aria-label="Switch to reading view">
+      <svg class="ic" aria-hidden="true">
+        <use href="#book" />
+      </svg>
+      <span>Reading view</span>
+    </button>
+    <button id="index-key" aria-controls="index" aria-expanded="false" aria-label="Portfolio menu">
+      <svg class="ic" aria-hidden="true">
+        <use href="#menu" />
+      </svg>
+    </button>
+  </div>
+  <nav id="index" aria-label="Jump to a section" hidden>
+    <a href="#cover">Folder</a>
+    <a href="#background">About &amp; education</a>
+    <a href="#work">Projects</a>
+    <a href="#career">Experience</a>
+    <a href="#skills">Skills &amp; tools</a>
+    <a href="#contact">Contact</a>
+    <a href={profile.resume} class="download" download>
+      Download résumé{' '}
+      <svg class="ic" aria-hidden="true">
+        <use href="#download" />
+      </svg>
+    </a>
+  </nav>
+</header>
+
+<div class="objects" aria-hidden="true">
+  <div class="pen" aria-hidden="true">
+    <div class="body">
+      <i></i>
+      <b></b>
+      <span></span>
+      <em></em>
+    </div>
+    <div class="cap">
+      <b></b>
+      <i></i>
+      <em></em>
+      <span></span>
+    </div>
+    <div class="point"></div>
+    <div class="clip"></div>
+  </div>
+</div>

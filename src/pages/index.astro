@@ -1,0 +1,79 @@
+---
+import '../styles/portfolio.css'
+import { profile } from '../data/portfolio'
+import Symbols from '../components/art/Symbols.astro'
+import Desk from '../components/Desk.astro'
+import Folder from '../components/Folder.astro'
+import ReadingHeader from '../components/ReadingHeader.astro'
+import Introduction from '../components/Introduction.astro'
+import Projects from '../components/Projects.astro'
+import Background from '../components/Background.astro'
+import Contact from '../components/Contact.astro'
+
+const title = profile.name + ' | ' + profile.role
+const description =
+  'Explore ' +
+  profile.name +
+  '’s software engineering projects, experience, skills and education. Get in touch about a role or project.'
+---
+
+<!doctype html>
+<html lang="en" data-color="navy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#d9d8d4" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231a4888' rx='5'/%3E%3Ctext x='3' y='27' fill='%23ffffff' font-size='22' font-family='Arial' font-weight='bold'%3EGM%3C/text%3E%3C/svg%3E"
+    />
+    <!-- Hide the reading layout during folder setup. The load event restores it if initialization fails. -->
+    <script is:inline>
+      if (!location.hash.startsWith('#reading')) {
+        document.documentElement.classList.add('arriving')
+        addEventListener('load', () => document.documentElement.classList.remove('arriving'), {
+          once: true,
+        })
+      }
+    </script>
+    <script>
+      import '../scripts/portfolio'
+    </script>
+  </head>
+  <body>
+    <Symbols />
+    <a class="bypass" href="#work">
+      Skip to projects
+    </a>
+    <Desk />
+    <Folder />
+    <div id="site">
+      <ReadingHeader />
+      <main class="measure" id="top">
+        <Introduction />
+        <Projects />
+        <Background />
+        <Contact />
+      </main>
+      <footer class="measure">
+        <div>
+          © {profile.year} {profile.name}
+        </div>
+        <a href="#top">
+          Back to top{' '}
+          <svg class="ic" aria-hidden="true">
+            <use href="#up" />
+          </svg>
+        </a>
+      </footer>
+    </div>
+    <div class="toast" role="status" hidden></div>
+  </body>
+</html>

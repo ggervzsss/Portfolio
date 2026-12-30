@@ -1,6 +1,6 @@
-@font-face{font-family:'Dancing Script';src:url(assets/fonts/dancing-script.ttf) format('truetype');font-weight:400 700;font-display:swap}
-@font-face{font-family:Geist;src:url(assets/fonts/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--fiber:var(--grain);--grain:url(assets/images/paper-grain.webp)}
+@font-face{font-family:'Dancing Script';src:url(/assets/fonts/dancing-script.ttf) format('truetype');font-weight:400 700;font-display:swap}
+@font-face{font-family:Geist;src:url(/assets/fonts/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--fiber:var(--grain);--grain:url(/assets/images/paper-grain.webp)}
 *{box-sizing:border-box}
 :root{--ui:Geist,Arial,sans-serif;--roman:var(--ui);--display:var(--ui);--ink:#19212b;--u:5px;--p:1850px}
 [data-color=claret],[data-tone=claret]{--skin:#651b2a;--accent:#741f2b;--rim:#39121a;--mid:#511422}
